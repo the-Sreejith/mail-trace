@@ -2,8 +2,30 @@
 
 import { useState } from 'react';
 
+interface AnalysisResult {
+  success: boolean;
+  data: {
+    receivingChain: Array<{
+      server: string;
+      timestamp: string;
+      by: string;
+      from: string;
+    }>;
+    espDetection: {
+      esp: string;
+      confidence: number;
+      detectedBy: string[];
+    };
+    messageId: string;
+    subject: string;
+    timestamp: string;
+  };
+  processedAt: string;
+  error?: string;
+}
+
 interface EmailAnalyzerProps {
-  onAnalysisComplete: (result: any) => void;
+  onAnalysisComplete: (result: AnalysisResult) => void;
   loading: boolean;
   setLoading: (loading: boolean) => void;
 }
@@ -77,9 +99,9 @@ Subject: Test Email for Analysis`;
             How to get raw email headers:
           </h3>
           <ul className="text-sm text-blue-800 dark:text-blue-200 space-y-1">
-            <li><strong>Gmail:</strong> Open email → Three dots (⋮) → "Show original" → Copy headers</li>
-            <li><strong>Outlook:</strong> Right-click email → "View source" → Copy headers</li>
-            <li><strong>Yahoo:</strong> Open email → "More" → "View raw message" → Copy headers</li>
+            <li><strong>Gmail:</strong> Open email → Three dots (⋮) → &quot;Show original&quot; → Copy headers</li>
+            <li><strong>Outlook:</strong> Right-click email → &quot;View source&quot; → Copy headers</li>
+            <li><strong>Yahoo:</strong> Open email → &quot;More&quot; → &quot;View raw message&quot; → Copy headers</li>
           </ul>
         </div>
       </div>

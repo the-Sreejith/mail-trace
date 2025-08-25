@@ -4,11 +4,33 @@ import { useState } from 'react';
 import { EmailAnalyzer } from '../components/EmailAnalyzer';
 import { EmailResults } from '../components/EmailResults';
 
+interface AnalysisResult {
+  success: boolean;
+  data: {
+    receivingChain: Array<{
+      server: string;
+      timestamp: string;
+      by: string;
+      from: string;
+    }>;
+    espDetection: {
+      esp: string;
+      confidence: number;
+      detectedBy: string[];
+    };
+    messageId: string;
+    subject: string;
+    timestamp: string;
+  };
+  processedAt: string;
+  error?: string;
+}
+
 export default function Home() {
-  const [analysisResult, setAnalysisResult] = useState(null);
+  const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const handleAnalysisComplete = (result: any) => {
+  const handleAnalysisComplete = (result: AnalysisResult) => {
     setAnalysisResult(result);
   };
 
@@ -24,7 +46,7 @@ export default function Home() {
             📧 Mail Tracer
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Analyze email headers to trace the path your emails take and identify the sender's ESP (Email Service Provider)
+            Analyze email headers to trace the path your emails take and identify the sender&apos;s ESP (Email Service Provider)
           </p>
         </header>
 
