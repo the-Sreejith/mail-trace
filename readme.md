@@ -290,13 +290,7 @@ Built by **Sreejith Sreejayan** for **Lucid Growth Assignment**
 - **API Design**: RESTful endpoints with proper error handling
 
 ---
+**Live Demo URL**
 
-### 🏆 Assignment Completion Status
-
-- ✅ **Functionality**: Email header parsing and ESP detection working
-- ✅ **Code Quality**: Clean, modular, and well-documented TypeScript code
-- ✅ **UI/UX**: Responsive, intuitive interface with professional design
-- ✅ **Technical Accuracy**: Correct receiving chain extraction and ESP identification
-- 🚀 **Ready for Deployment**: Both frontend and backend deployment-ready
-
-**Live Demo URLs will be provided after deployment**
+Frontend: https://mail-tracer.vercel.app
+Backend: https://mail-trace.onrender.com
