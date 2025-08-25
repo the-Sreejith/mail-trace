@@ -292,5 +292,5 @@ Built by **Sreejith Sreejayan** for **Lucid Growth Assignment**
 ---
 **Live Demo URL**
 
-Frontend: https://mail-tracer.vercel.app
+Frontend: https://mail-trace.vercel.app
 Backend: https://mail-trace.onrender.com

@@ -46,7 +46,7 @@ export function EmailAnalyzer({ onAnalysisComplete, loading, setLoading }: Email
     setError('');
 
     try {
-      const response = await fetch('http://localhost:3001/api/email/analyze', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/email/analyze`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
